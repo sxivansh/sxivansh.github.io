@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shivansh Mishra · Java Backend Engineer</title>
+<meta name="description" content="Java backend engineer in Gurugram. Spring Boot, microservices, performance.">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@500;700&family=Source+Sans+3:wght@400;600&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f7f8fa;--ink:#14213d;--mute:#4a5568;--card:#fff;--line:#d5dae3;--acc:#1d4ed8;--onacc:#fff}
+:root.dark{--bg:#0f172a;--ink:#e8ecf5;--mute:#a9b4c8;--card:#182238;--line:#2c3854;--acc:#93b4ff;--onacc:#0b1533}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 'Source Sans 3',sans-serif}
+a{color:var(--acc)}
+.wrap{max-width:68rem;margin:0 auto;padding:2rem 1.5rem}
+h1,h2,h3{font-family:Fraunces,serif;line-height:1.15;margin:0 0 1rem}h1{font-size:clamp(2.25rem,6vw,4.5rem)}h2{font-size:1.75rem}
+nav,.row{display:flex;flex-wrap:wrap;gap:1rem;align-items:center}nav{justify-content:space-between}
+nav a{color:var(--ink);min-height:44px;display:inline-flex;align-items:center}
+button,.btn{font:inherit;min-height:44px;padding:0 1.1rem;border:1px solid var(--line);border-radius:3px;background:transparent;color:var(--ink);cursor:pointer;display:inline-flex;align-items:center;text-decoration:none}
+.primary,button[aria-pressed=true]{background:var(--acc);color:var(--onacc);border-color:var(--acc)}
+.hero{display:flex;flex-wrap:wrap;gap:3rem;align-items:center}.hero>div{flex:3 1 24rem}
+.hero img{flex:1 1 14rem;max-width:18rem;width:100%;aspect-ratio:4/5;object-fit:cover;border:1px solid var(--line)}
+.grid{display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(min(15rem,100%),1fr))}
+.card{background:var(--card);border:1px solid var(--line);padding:1.5rem;transition:transform .2s,box-shadow .2s}
+.card:hover{transform:translateY(-6px);box-shadow:0 12px 28px rgba(0,0,0,.18)}
+.big{font:700 2.5rem Fraunces,serif;color:var(--acc)}.mute{color:var(--mute)}.small{font-size:.9rem}
+.dark-box{background:#0d1117;color:#e6edf3;border-radius:8px;padding:1.5rem}
+.dark-box button{color:#4ade80;border-color:#30363d}
+#out{height:14rem;overflow-y:auto;white-space:pre-wrap;font:.875rem/1.7 'JetBrains Mono',monospace;margin:1rem 0}
+.prompt{display:flex;gap:.5rem;align-items:center;border-top:1px solid #30363d;font-family:'JetBrains Mono',monospace}
+.prompt input{flex:1;min-width:0;min-height:44px;background:transparent;border:0;color:#e6edf3;font:inherit}
+.node{flex:1 1 9rem;border:2px solid #30363d;background:#161b22;border-radius:8px;padding:1rem;text-align:center;transition:all .25s}
+.node.on{border-color:#4ade80;background:#10261a}.node.stop{border-color:#f87171;background:#3b1618}
+#log{min-height:9rem;font:.875rem/1.8 'JetBrains Mono',monospace}
+details{border-top:1px solid var(--line)}summary{display:flex;flex-wrap:wrap;gap:.5rem 1.5rem;justify-content:space-between;padding:1.25rem 0;cursor:pointer}
+.chip{border:1px solid var(--line);background:var(--card);padding:.4rem .8rem}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<nav class="wrap"><strong>Shivansh Mishra</strong><div class="row"><a href="https://github.com/sxivansh" rel="noopener">GitHub</a><a href="https://linkedin.com/in/shivansh-mishra-sde" rel="noopener">LinkedIn</a><a href="https://leetcode.com/u/sxivansh" rel="noopener">LeetCode</a><button id="theme">Dark mode</button></div></nav>
+<header class="wrap hero"><div><h1>I build backend systems that stay fast under load.</h1><p class="mute">I'm Shivansh, a Java engineer in Gurugram with 2.5 years across stock trading and simulation platforms.</p><div class="row"><a class="btn primary" href="mailto:shivanshmishra1921@gmail.com">Email me</a><a class="btn" href="#work">See my work</a></div></div><img src="photo.jpg" onerror="this.remove()" alt="Shivansh Mishra"></header>
+<section class="wrap"><div class="dark-box"><h2>Ask my terminal</h2><div class="row"><button data-c="whoami">whoami</button><button data-c="skills">skills</button><button data-c="projects">projects</button><button data-c="wins">wins</button><button data-c="contact">contact</button><button data-c="clear">clear</button></div><div id="out" aria-live="polite">Welcome. Tap a command or type help.</div><label class="prompt">$<input id="cmd" placeholder="type help and press Enter" aria-label="Terminal command"></label></div></section>
+<section class="wrap"><div class="dark-box"><h2>Send a request through a demo system</h2><p>This simulation runs in your browser. The rate limiter holds 5 tokens and gets one back every 2 seconds, so click fast to see it block you.</p><div class="row"><button id="send">Send request</button><span>Tokens left: <strong id="left">5</strong> of 5</span></div><div class="row" style="margin:1.5rem 0"><div class="node"><strong>Client</strong><div>your browser</div></div><div class="node"><strong>API gateway</strong><div>routing and auth</div></div><div class="node"><strong>Rate limiter</strong><div>token bucket</div></div><div class="node"><strong>Service</strong><div>Spring Boot</div></div><div class="node"><strong>Data</strong><div>Redis and SQL</div></div></div><div id="log" aria-live="polite"></div></div></section>
+<section class="wrap grid"><div class="card"><div class="big">90%</div><strong>faster trading APIs</strong><div class="mute">4s to under 400ms</div></div><div class="card"><div class="big">62%</div><strong>quicker startup</strong><div class="mute">3 min to 68s</div></div><div class="card"><div class="big">95%</div><strong>smaller API payloads</strong><div class="mute">65MB to 3MB</div></div><div class="card"><div class="big">80%</div><strong>less manual effort</strong><div class="mute">depository approval workflows</div></div></section>
+<section class="wrap" id="work"><h2>Experience</h2><details open><summary><strong>Hughes Systique Corporation</strong><span class="mute">Aug 2026 – Present</span></summary><ul><li>Migrating a monolithic service to Spring Boot microservices for a defence-sector client.</li><li>Service decomposition, REST API design and data-layer separation.</li></ul></details><details><summary><strong>Indiabulls Securities (formerly Dhani Stocks)</strong><span class="mute">Jun 2024 – Jul 2026</span></summary><ul><li>Built and ran a SEBI/NSE compliance-reporting service.</li><li>Moved the orchestration layer from Java 8 and Spring to Java 21 and Spring Boot.</li><li>Added Redis token-bucket rate limiting on public APIs serving 100k+ daily requests.</li></ul></details></section>
+<section class="wrap"><h2>Projects</h2><div class="row" id="filters" style="margin-bottom:1.25rem"><button data-f="All" aria-pressed="true">All</button><button data-f="Kafka" aria-pressed="false">Kafka</button><button data-f="Redis" aria-pressed="false">Redis</button><button data-f="PostgreSQL" aria-pressed="false">PostgreSQL</button><button data-f="MySQL" aria-pressed="false">MySQL</button></div><div class="grid" id="projects"><article class="card" data-stack="Spring Cloud Gateway · OAuth2 · Kafka · Redis · PostgreSQL"><h3>CodeMatch</h3><p>A social matching platform for developers, with async swipe events over Kafka.</p><div class="mute small">Spring Cloud Gateway · OAuth2 · Kafka · Redis · PostgreSQL</div></article><article class="card" data-stack="Spring Batch · JWT · PostgreSQL · RabbitMQ · Redis"><h3>Reconciliation backend</h3><p>A Spring Batch pipeline that processes large financial files in chunks of 400, with rollback.</p><div class="mute small">Spring Batch · JWT · PostgreSQL · RabbitMQ · Redis</div></article><article class="card" data-stack="Spring Boot · MyBatis · GCS · MySQL"><h3>Statement generator</h3><p>PDF and Excel client statements across 9 report types from one versioned handler registry.</p><div class="mute small">Spring Boot · MyBatis · GCS · MySQL</div></article></div></section>
+<section class="wrap"><h2>Problem-solving notes</h2><p>Write-ups of the data structure and algorithm problems I solve in Java: the approach, the complexity and what I learned. First notes coming soon.</p></section>
+<section class="wrap"><h2>Tools I use</h2><div class="row"><span class="chip">Java 21</span><span class="chip">Spring Boot</span><span class="chip">Microservices</span><span class="chip">REST APIs</span><span class="chip">System design</span><span class="chip">Multithreading</span><span class="chip">PostgreSQL</span><span class="chip">Oracle</span><span class="chip">Redis</span><span class="chip">Kafka</span><span class="chip">RabbitMQ</span><span class="chip">Docker</span><span class="chip">Jenkins</span><span class="chip">JUnit 5</span></div></section>
+<footer class="wrap"><h2>Get in touch</h2><p>Gurugram, India · <a href="mailto:shivanshmishra1921@gmail.com">shivanshmishra1921@gmail.com</a></p><div class="row"><a href="https://github.com/sxivansh" rel="noopener">GitHub</a><a href="https://linkedin.com/in/shivansh-mishra-sde" rel="noopener">LinkedIn</a><a href="https://leetcode.com/u/sxivansh" rel="noopener">LeetCode</a></div></footer>
+<script>
+const $=(s)=>document.querySelector(s), $$=(s)=>[...document.querySelectorAll(s)];
+$('#theme').onclick=()=>{const d=document.documentElement.classList.toggle('dark');$('#theme').textContent=d?'Light mode':'Dark mode';};
+const answers=new Map([['help','Commands: whoami, skills, projects, wins, contact, clear'],['whoami','Shivansh Mishra. Java backend engineer in Gurugram, 2.5 years.'],['skills','Java 21, Spring Boot, Kafka, RabbitMQ, Redis, PostgreSQL, Oracle, Docker'],['projects','CodeMatch\nReconciliation backend\nStatement generator'],['wins','API latency  4s -> under 400ms\nStartup      3 min -> 68s\nPayload      65MB -> 3MB'],['contact','shivanshmishra1921@gmail.com']]);
+function run(v){const c=v.trim().toLowerCase();if(!c)return;const out=$('#out');if(c==='clear'){out.textContent='';}else{out.textContent='$ '+c+'\n'+(answers.get(c)||'Command not found. Try help.')+'\n\n'+out.textContent;out.scrollTop=0;}$('#cmd').value='';}
+$$('[data-c]').forEach(b=>b.onclick=()=>run(b.dataset.c));
+$('#cmd').onkeydown=(e)=>{if(e.key==='Enter')run(e.target.value);};
+let tokens=5,count=0,moves=[];const nodes=$$('.node');
+setInterval(()=>{if(tokens<5){tokens++;$('#left').textContent=tokens;}},2000);
+$('#send').onclick=()=>{const ok=tokens>0;if(ok)tokens--;$('#left').textContent=tokens;moves.forEach(clearTimeout);moves=[];nodes.forEach(n=>n.classList.remove('on','stop'));
+for(let i=0;i<=(ok?4:2);i++)moves.push(setTimeout(()=>nodes[i].classList.add(!ok&&i===2?'stop':'on'),i*250));
+const row=document.createElement('div');row.textContent='#'+(++count)+(ok?'  200 OK':'  429 Too Many Requests');row.style.color=ok?'#4ade80':'#fca5a5';$('#log').prepend(row);while($('#log').children.length>5)$('#log').lastChild.remove();};
+$$('#filters button').forEach(b=>b.onclick=()=>{$$('#filters button').forEach(x=>x.setAttribute('aria-pressed',x===b));$$('#projects article').forEach(a=>a.hidden=b.dataset.f!=='All'&&!a.dataset.stack.includes(b.dataset.f));});
+</script>
+</body>
+</html>
